@@ -1,7 +1,8 @@
 import usage from "../data/service-usage.json";
 
-const dates = [...new Set(usage.map(row => row.date))].sort();
-const services = new Set(usage.map(row => row.service.trim().toLowerCase()));
+import { prepareUsage } from "../lib/usage";
+
+const { dates, services } = prepareUsage(usage);
 const dateLabel = new Intl.DateTimeFormat("en-US", {
   month: "short", day: "numeric", year: "numeric", timeZone: "UTC"
 });
@@ -21,7 +22,7 @@ export default function OverviewPage() {
         <h1 className="text-4xl font-semibold tracking-tight sm:text-5xl">Service overview</h1>
         <section className="mt-8 rounded-panel border border-rule bg-surface p-6 sm:p-8" aria-labelledby="coverage">
           <h2 id="coverage" className="text-sm font-semibold text-accent">Dataset coverage</h2>
-          <p className="mt-3 text-2xl font-medium tracking-tight">{services.size} services across {dates.length} reporting days</p>
+          <p className="mt-3 text-2xl font-medium tracking-tight">{services.length} services across {dates.length} reporting days</p>
           <p className="mt-2 text-sm text-muted">{dateLabel.format(new Date(dates[0]))} – {dateLabel.format(new Date(dates[dates.length - 1]))}</p>
         </section>
       </main>

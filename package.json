@@ -1,0 +1,27 @@
+{
+  "name": "service-health-dashboard",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --webpack",
+    "build": "next build --webpack",
+    "start": "next start",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "dependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "postcss": "8.5.34",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
+  }
+}

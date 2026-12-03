@@ -47,3 +47,5 @@ export function usageReport(data: ReturnType<typeof prepareUsage>, query: URLSea
     issues: data.issues.filter(inScope)
   };
 }
+
+export type UsageReport = Extract<ReturnType<typeof usageReport>, { totals: unknown }>;

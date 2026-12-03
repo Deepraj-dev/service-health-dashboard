@@ -1,6 +1,6 @@
 # Service Health Dashboard
 
-A Next.js App Router project for reviewing daily service usage. The initial page shows the reporting period and service coverage from the supplied dataset.
+A Next.js App Router project for reviewing daily service usage. The overview opens on the latest reporting day. Search for a service, select a table row, or apply an inclusive date range to update the report. The single-day view charts historical error rates through that day. A multi-day selection charts the selected range. The reading selector exposes each chart value by keyboard.
 
 ## Run locally
 
@@ -19,7 +19,7 @@ Open http://localhost:3000. Run `npm run build` for a production build and `npm 
 
 ## Data handling
 
-Run `npm test` to check the data rules. The page and future API share the pure functions in `lib/usage.ts`. The original file stays intact.
+Run `npm test` to check the data rules. The page and API share the pure functions in `lib/usage.ts`. The original file stays intact.
 
 - Each service has one expected reading per reporting date. Of 241 source rows, 239 usable service-day readings remain.
 - October 12 contains an exact payments duplicate. Count it once.

@@ -13,3 +13,44 @@
 
 body { @apply min-h-screen bg-canvas font-sans text-ink antialiased; }
 :focus-visible { outline: 3px solid var(--color-accent); outline-offset: 4px; }
+
+.shell { @apply mx-auto w-full max-w-6xl px-4 sm:px-8; }
+.masthead { background: #102e25; color: #f5faf4; }
+.brand-icon { @apply grid size-9 place-items-center rounded-xl; background: #bcf49a; color: #153c29; }
+.panel { @apply rounded-panel border border-rule bg-surface; }
+.panel h2 { @apply text-xl font-semibold tracking-tight; }
+.caption { @apply mt-1 text-sm text-muted; }
+.metric { @apply relative overflow-hidden rounded-panel border border-rule bg-surface p-5 sm:p-6; }
+.metric.primary { background: #164432; color: white; border-color: #164432; }
+.metric.primary::after { content: ""; position: absolute; right: -36px; bottom: -74px; width: 165px; height: 165px; border-radius: 50%; border: 1px solid #ffffff20; box-shadow: 0 0 0 14px #ffffff07, 0 0 0 28px #ffffff06, 0 0 0 42px #ffffff05; pointer-events: none; }
+.metric.primary svg { color: #b8f299; }
+.metric.errors svg { color: #ba6131; }
+.metric.rate svg { color: var(--color-accent); }
+.metric-value { @apply relative z-1 mt-5 text-4xl font-semibold tracking-[-.055em] tabular-nums lg:text-5xl; }
+.filters { @apply flex flex-wrap gap-2; }
+button, select, summary { cursor: pointer; }
+.control, .preset { @apply flex items-center gap-2 rounded-lg border border-rule bg-white px-3 py-2 text-sm font-medium transition-colors hover:bg-emerald-50; }
+.popover { @apply absolute left-0 top-full z-10 mt-2 w-56 rounded-xl border border-rule bg-white p-2 text-sm shadow-lg sm:left-auto sm:right-0; }
+.date-pop { @apply w-60 p-4; }
+.date-pop label { @apply mb-3 block text-xs font-semibold text-muted; }
+.date-pop input { @apply mt-1 block w-full rounded-md border border-rule p-2 text-sm text-ink; }
+.apply { @apply w-full rounded-md bg-accent p-2 font-medium text-white; }
+.option { @apply flex w-full items-center justify-between rounded-md px-3 py-2 text-left hover:bg-emerald-50; }
+.legend { @apply flex items-center gap-2 text-xs font-medium; }
+.legend i { @apply inline-block h-0.5 w-5 bg-accent; }
+.notice { @apply rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-950; }
+[role=status]:not(:empty) { @apply mb-3; }
+table { @apply w-full border-collapse whitespace-nowrap text-right text-sm tabular-nums; }
+thead { background: #f6f8f5; }
+thead th { @apply py-3 text-xs font-medium text-muted; }
+th, td { @apply border-t border-rule px-4 py-3; }
+th:first-child { @apply pl-5 text-left sm:pl-7; }
+th:last-child, td:last-child { @apply pr-5 sm:pr-7; }
+.service-link { @apply flex items-center gap-2 font-medium hover:text-accent; }
+.service-link svg { @apply text-muted; }
+tbody tr:hover { background: #f6faf6; }
+@media (max-width: 639px) { .date-pop { left: auto; right: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .popover { animation: appear .15s ease-out; }
+  @keyframes appear { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}

@@ -26,3 +26,9 @@ Run `npm test` to check the data rules. The page and future API share the pure f
 - October 19 contains conflicting payments readings. Keep the unique lowercase service-name match and flag the conflict. The mixed-case row carries 588,035 requests whose owner is uncertain. Flag the missing web-gateway reading for that date. When multiple conflicting rows have equal standing, omit the reading.
 - Keep the two missing latency values and the negative cost as unavailable in the cleaned records. Valid request and error counts still contribute.
 - Compute the error percentage as total errors divided by total requests, multiplied by 100. An empty selection returns unavailable totals. Observed zero requests yield a zero request count and an unavailable rate.
+
+## Usage API
+
+`GET /api/usage` returns the latest reporting day across all services. Request a service with `/api/usage?service=search` or combine it with an inclusive range, for example `/api/usage?service=search&from=2026-10-24&to=2026-10-30`. Service names are case-insensitive. The end date defaults to the latest reporting day and the start date defaults to the end date. Invalid filters return HTTP 400 with a JSON error message.
+
+Each response includes available filter options, applied filters, totals, service rows sorted by error count, daily trend points, and data-quality issues within the selection. Coverage reports observed versus expected service-day readings. Partial totals include only observed readings. Each service row reports p95 latency for the end date in milliseconds, or null when unavailable.

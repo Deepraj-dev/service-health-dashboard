@@ -20,9 +20,9 @@ export function Filters({ report, apply }: Props) {
   }
   return <div className="filters" onKeyDown={e => { if (e.key === "Escape") close(); }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(null); }}>
-    <div className="relative">
+    <div className="filter-field">
       <button className="control" ref={serviceButton} aria-expanded={open === "service"} onClick={() => { setSearch(""); setOpen(open === "service" ? null : "service"); }}>
-        <Layers size={16}/>{filters.service ?? "All services"}<ChevronDown size={14}/>
+        <Layers size={16}/><span>{filters.service ?? "All services"}</span><ChevronDown size={14}/>
       </button>
       {open === "service" && <div className="popover" role="group" aria-label="Service filter">
         <label className="mb-2 flex items-center gap-2 border-b border-rule p-2"><Search size={16}/>
@@ -34,9 +34,9 @@ export function Filters({ report, apply }: Props) {
         {!matches.length && <p className="p-2 text-sm">No matching services.</p>}
       </div>}
     </div>
-    <div className="relative">
+    <div className="filter-field">
       <button ref={dateButton} className="control" aria-expanded={open === "dates"} onClick={() => { setFrom(filters.from); setTo(filters.to); setOpen(open === "dates" ? null : "dates"); }}>
-        <CalendarDays size={16}/>{filters.from === filters.to ? date(filters.to) : date(filters.from) + " – " + date(filters.to)}<ChevronDown size={14}/>
+        <CalendarDays size={16}/><span>{filters.from === filters.to ? date(filters.to) : date(filters.from) + " – " + date(filters.to)}</span><ChevronDown size={14}/>
       </button>
       {open === "dates" && <form className="popover date-pop" onSubmit={e => { e.preventDefault(); close(); apply({ ...filters, from, to }); }}>
         <div className="flex gap-2 pb-3">{["Latest day", "Full range"].map((name,i) => <button type="button" key={name} className="preset" onClick={() => { setFrom(i ? available.from : available.to); setTo(available.to); }}>{name}</button>)}</div>

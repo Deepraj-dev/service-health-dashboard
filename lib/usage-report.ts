@@ -1,3 +1,4 @@
+import { serviceInsight } from "./insight.ts";
 import { prepareUsage, summarizeUsage } from "./usage.ts";
 
 export function usageReport(data: ReturnType<typeof prepareUsage>, query: URLSearchParams) {
@@ -38,6 +39,7 @@ export function usageReport(data: ReturnType<typeof prepareUsage>, query: URLSea
     available: { from: firstDate, to: lastDate, services: data.services },
     filters: { from, to, service },
     totals: summarizeUsage(records),
+    insight: serviceInsight(data.records, services, to),
     coverage: { observed: records.length, expected: dates.length * services.length },
     byService,
     trend: dates.map(date => {

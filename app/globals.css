@@ -27,7 +27,10 @@ body { @apply min-h-screen bg-canvas font-sans text-ink antialiased; }
 .metric.errors svg { color: #ba6131; }
 .metric.rate svg { color: var(--color-accent); }
 .metric-value { @apply relative z-1 mt-5 text-4xl font-semibold tracking-[-.055em] tabular-nums lg:text-5xl; }
-.filters { @apply flex flex-wrap gap-2; }
+.metric-grid { @apply grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-3; }
+.metric.primary { @apply col-span-2 md:col-span-1; }
+.filters { @apply relative grid w-full grid-cols-2 gap-2 sm:ml-auto sm:flex sm:w-auto; }
+.filter-field { @apply min-w-0 sm:relative; }
 button, select, summary { cursor: pointer; }
 .control, .preset { @apply flex items-center gap-2 rounded-lg border border-rule bg-white px-3 py-2 text-sm font-medium transition-colors hover:bg-emerald-50; }
 .popover { @apply absolute left-0 top-full z-10 mt-2 w-56 rounded-xl border border-rule bg-white p-2 text-sm shadow-lg sm:left-auto sm:right-0; }
@@ -49,8 +52,42 @@ th:last-child, td:last-child { @apply pr-5 sm:pr-7; }
 .service-link { @apply flex items-center gap-2 font-medium hover:text-accent; }
 .service-link svg { @apply text-muted; }
 tbody tr:hover { background: #f6faf6; }
-@media (max-width: 639px) { .date-pop { left: auto; right: 0; } }
+@media (width < 48rem) {
+  .metric { padding: 1rem; }
+  .metric-value { margin-top: .65rem; font-size: clamp(1.5rem, 7vw, 2.25rem); }
+  .metric.primary .metric-value { font-size: 2.5rem; }
+}
+@media (width < 40rem) {
+  .filter-field > .control { width: 100%; height: 100%; justify-content: space-between; text-align: left; }
+  .control svg { flex-shrink: 0; }
+  .popover { position: static; width: 100%; margin: 0; }
+  /* Let the expanded panel occupy the full row beneath both triggers. */
+  .filter-field { display: contents; }
+  .filter-field > button { grid-row: 1; }
+  .filter-field:first-child > button { grid-column: 1; }
+  .filter-field:last-child > button { grid-column: 2; }
+  .filter-field > .popover { grid-column: 1 / -1; grid-row: 2; }
+  .control, .option, .preset, .apply, select, .date-pop input { min-height: 44px; }
+  .filter-field input, select { font-size: 1rem; }
+  select { padding-inline: .5rem; border: 1px solid var(--color-rule); border-radius: .5rem; }
+}
+@media (pointer: coarse) {
+  .control, .preset, .apply, .option, .service-link, select { min-height: 44px; }
+}
 @media (prefers-reduced-motion: no-preference) {
   .popover { animation: appear .15s ease-out; }
   @keyframes appear { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: none; } }
+}
+
+.insight-panel { border-inline-start: 3px solid var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .insight-panel { animation: appear .2s ease-out; }
+  .insight-panel button svg { transition: transform .15s ease-out; }
+  .insight-panel button:hover svg { transform: translate(1px, -1px); }
+}
+
+@media (width < 24rem) {
+  .filter-field > .control { gap: .375rem; padding-inline: .625rem; }
+  .filter-field > .control > svg:first-child { display: none; }
+  .filter-field > .control > span { min-width: 0; overflow-wrap: anywhere; }
 }

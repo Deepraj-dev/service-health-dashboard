@@ -32,3 +32,7 @@ Run `npm test` to check the data rules. The page and API share the pure function
 `GET /api/usage` returns the latest reporting day across all services. Request a service with `/api/usage?service=search` or combine it with an inclusive range, for example `/api/usage?service=search&from=2026-10-24&to=2026-10-30`. Service names are case-insensitive. The end date defaults to the latest reporting day and the start date defaults to the end date. Invalid filters return HTTP 400 with a JSON error message.
 
 Each response includes available filter options, applied filters, totals, service rows sorted by error count, daily trend points, and data-quality issues within the selection. Coverage reports observed versus expected service-day readings. Partial totals include only observed readings. Each service row reports p95 latency for the end date in milliseconds, or null when unavailable.
+
+## Daily insight
+
+The insight compares the last day of the selection with the preceding seven calendar days, even when those days fall outside the selected range. It uses each service’s weighted baseline rate and requires all seven daily records, positive total baseline traffic and positive traffic on the comparison day. Among services with an increased rate, it highlights the one with the most errors on the comparison day. Ties resolve alphabetically. The error-count denominator includes all observed errors in scope on that day. When coverage limits a comparison, the card shows how many services qualified.

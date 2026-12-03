@@ -36,3 +36,7 @@ Each response includes available filter options, applied filters, totals, servic
 ## Daily insight
 
 The insight compares the last day of the selection with the preceding seven calendar days, even when those days fall outside the selected range. It uses each service’s weighted baseline rate and requires all seven daily records, positive total baseline traffic and positive traffic on the comparison day. Among services with an increased rate, it highlights the one with the most errors on the comparison day. Ties resolve alphabetically. The error-count denominator includes all observed errors in scope on that day. When coverage limits a comparison, the card shows how many services qualified.
+
+## One thing I’d change
+
+I’d rank worsening services by estimated excess errors. Multiplying each service’s baseline error rate by its current request count gives an expected error count for the day. Subtracting that from observed errors would help the lead spot a smaller service whose sudden deterioration deserves attention even when a busier service has more errors overall.
